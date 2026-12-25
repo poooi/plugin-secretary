@@ -13,6 +13,7 @@ import {
   sortedShipsSelector,
 } from '../src/selectors'
 import { buildShipSearchIndex, createIndexedShipMatcher, createShipNameMatcher } from '../src/utils'
+import { withAlpha } from '../src/views/styles'
 import { createEmptyState, createSecretaryState } from '../preview/fixtures'
 
 describe('secretary selectors', () => {
@@ -153,5 +154,15 @@ describe('createShipNameMatcher', () => {
     const matcher = createIndexedShipMatcher('shoukaku')
     const matched = index.filter((entry) => matcher(entry) > 0)
     expect(matched.some((entry) => entry.ship.api_id === 466)).toBe(true)
+  })
+})
+
+describe('withAlpha helper', () => {
+  it('converts #rgb, #rrggbb, rgb(), and rgba() accurately without polished', () => {
+    expect(withAlpha('#0af', 0.5)).toBe('rgba(0, 170, 255, 0.5)')
+    expect(withAlpha('#106ba3', 0.25)).toBe('rgba(16, 107, 163, 0.25)')
+    expect(withAlpha('rgb(16, 107, 163)', 0.4)).toBe('rgba(16, 107, 163, 0.4)')
+    expect(withAlpha('rgba(16, 107, 163, 0.9)', 0.1)).toBe('rgba(16, 107, 163, 0.1)')
+    expect(withAlpha('var(--custom)', 0.5)).toBe('var(--custom)')
   })
 })
